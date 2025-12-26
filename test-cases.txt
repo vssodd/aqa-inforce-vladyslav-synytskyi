@@ -1,0 +1,280 @@
+TC - 1
+
+Name: 
+- Booking: Successful Room Booking with Valid Data
+
+
+Objective:
+
+- Verify that a room can be booked when valid data is entered and that the booked date range becomes unavailable for further bookings.
+
+
+Preconditions:
+
+- Application is accessible without authentication.
+
+- At least one room is available for booking.
+
+- Backend and API services are operational.
+
+
+Test Steps:
+
+1.Open the website using the following URL: https://automationintesting.online/
+
+2.Verify that the "main page" loads successfully without UI or network errors.
+
+3.Navigate to the "header" → "Booking" or scroll page until section "Check Availability & Book Your Stay".
+
+4.Choose required date in "drop-down calendar" or fiel-up manualy "Check In" and "Check Out" → click "Check Availability".
+
+5.Click on the button "Book now" on the "room" that is shown as available in the "Our Rooms" section.
+
+6.In the calendar, select a valid "Start Date" → select a valid "End Date" (drag-to-select) → Press "Reserve Now".
+
+7.Fill in all mandatory fields with valid data:
+
+Test Data:
+
+"First Name": (e.g "Vlad")
+
+"Last Name": (e.g "Test")
+
+"Email": (e.g "vlad.test@gmail.com")
+
+"Phone": (e.g "+380933412175")
+
+8.Click button "Reserve Now". → Wait for the booking result.
+
+
+Expected Result:
+
+1.Appearing "Booking Confirmed" and "Your booking has been confirmed for the following dates:" and "chosen data range" and "active" button "Return home"
+
+2.Rebooking the same room for the same dates is not possible.
+
+
+TC - 2
+
+Name:
+- Booking: Room Cannot Be Booked with Invalid Data
+
+Objective:
+
+- Ensure the system prevents booking when invalid data is provided and displays proper validation messages.
+
+Preconditions: 
+- User Application is accessible without authentication.
+ 
+- At least one room is available.
+
+
+Sub-Scenario A — Required Fields Are Empty
+
+Test Steps:
+
+1.Open the website using the following URL: https://automationintesting.online/
+
+2.Verify that the "main page" loads successfully without UI or network errors.
+
+3.Navigate to the "header" → "Booking" or scroll page until section "Check Availability & Book Your Stay".
+
+4.Chouse required date in "drop-down calendar" or feel-up manually "Check In" and "Check Out" → click "Check Availability".
+
+5.Click on the button "Book now" on the "room" that is shown as available in the "Our Rooms" section.
+
+6.In the calendar, select a valid "Start Date" → select a valid "End Date" (drag-to-select) → Press "Reserve Now".
+
+7.Keep empty required fields ("First Name" & "Last Name"):
+
+A) Empty "First Name" (e.g."")
+
+B) Empty "Last Name" (e.g."")
+
+B) Valide "email" format (e.g "vlad.test@gmail.com")
+
+C) Valid "phone" number (e.g "+380933412175")
+
+8.Click button "Reserve Now". → Wait for the booking result.
+
+Expected Result:
+
+1.Booking is not created.
+
+2.Validation messages are displayed for required fields.
+
+3.The confirmation button is disabled or booking is blocked.
+
+
+Sub-Scenario B — Invalid Email Format
+
+Test Steps:
+
+1.Open the website using the following URL: https://automationintesting.online/
+
+2.Verify that the "main page" loads successfully without UI or network errors.
+
+3.Navigate to the "header" → "Booking" or scroll page until section "Check Availability & Book Your Stay".
+
+4.Chouse required date in "drop-down calendar" or feel-up manually "Check In" and "Check Out" → click "Check Availability".
+
+5.Click on the button "Book now" on the "room" that is shown as available in the "Our Rooms" section.
+
+6.In the calendar, select a valid "Start Date" → select a valid "End Date" (drag-to-select) → Press "Reserve Now".
+
+7.Fill in the required fields:
+
+A) "First Name" (e.g. "Vlad")
+
+B) "Last Name" (e.g. "Test")
+
+B) Invalid "email" format (e.g vlad.test.gmailcom)
+
+C) Valide "phone" number (e.g +380933412175)
+
+8.Click button "Reserve Now". → Wait for the booking result.
+
+Expected Result:
+
+Booking is not created.
+
+Email field displays a format validation error.
+
+
+Sub-Scenario C — Invalid Phone Number
+
+Test Steps:
+
+1.Open the website using the following URL: https://automationintesting.online/
+
+2.Verify that the "main page" loads successfully without UI or network errors.
+
+3.Navigate to the "header" → "Booking" or scroll page until section "Check Availability & Book Your Stay".
+
+4.Chouse required date in "drop-down calendar" or feel-up manually "Check In" and "Check Out" → click "Check Availability".
+
+5.Click on the button "Book now" on the "room" that is shown as available in the "Our Rooms" section.
+
+6.In the calendar, select a valid "Start Date" → select a valid "End Date" (drag-to-select) → Press "Reserve Now".
+
+7.Fill in the required fields:
+
+A) "First Name" (e.g. "Vlad")
+
+B) "Last Name" (e.g. "Test")
+
+B) Valid "email" format (e.g "vlad.test@gmail.com")
+
+C) Invalid "phone" number (e.g "+380933v12175")
+
+8.Click button "Reserve Now". → Wait for the booking result.
+
+Expected Result:
+
+1.Booking is not created.
+
+2.Phone field shows a validation error.
+
+3.No success confirmation is displayed.
+
+
+Sub-Scenario D — Invalid Date Range.
+
+Test Steps:
+
+1.Open the website using the following URL: https://automationintesting.online/
+
+2.Verify that the "main page" loads successfully without UI or network errors.
+
+3.Navigate to the "header" → "Booking" or scroll page until section "Check Availability & Book Your Stay".
+
+4.Chouse required date in "drop-down calendar" or feel-up manually "Check In" and "Check Out" → click "Check Availability".
+
+5.Click on the button "Book now" on the "room" that is shown as available in the "Our Rooms" section.
+
+6.In the calendar, select a Invalide "Start Date" (date before current date) → select a valid "End Date" (drag-to-select) → Press "Reserve Now".
+
+7.Fill in the required fields:
+
+A) "First Name" (e.g. "Vlad")
+
+B) "Last Name" (e.g. "Test")
+
+B) Valid "email" format (e.g "vlad.test@gmail.com")
+
+C) Valid "phone" number (e.g +380933212175)
+
+8.Click button "Reserve Now". → Wait for the booking result.
+
+Expected Result:
+
+1.Booking is not created.
+
+2.Date validation error is shown (e.g. “End date must be after start date”).
+
+3.Date picker highlights invalid input or disables confirmation.
+
+
+TC - 3
+
+- Name: 
+Availability: Previously Booked Dates Are Shown as Unavailable
+
+Objective:
+Verify that dates already booked for a room are displayed as Unavailable and cannot be selected for new bookings.
+
+Preconditions:
+
+- A booking has been successfully created as follow:
+
+1.Open the website using the following URL: https://automationintesting.online/
+
+2.Verify that the "main page" loads successfully without UI or network errors.
+
+3.Navigate to the "header" → "Booking" or scroll page until section "Check Availability & Book Your Stay".
+
+4.Choose required date in "drop-down calendar" or fiel-up manualy "Check In" and "Check Out" → click "Check Availability".
+
+5.Click on the button "Book now" on the "room" that is shown as available in the "Our Rooms" section.
+
+6.In the calendar, select a valid "Start Date" → select a valid "End Date" (drag-to-select) → Press "Reserve Now".
+
+7.Fill in all mandatory fields with valid data:
+
+Test Data:
+
+"First Name": (e.g "Vlad")
+
+"Last Name": (e.g "Test")
+
+"Email": (e.g "vlad.test@gmail.com")
+
+"Phone": (e.g "+380933412175")
+
+8.Click button "Reserve Now". → Wait for the booking result.
+
+- The room and booked date range are known.
+
+Test Steps:
+
+1.Open the website using the following URL: https://automationintesting.online/
+
+2.Verify that the "main page" loads successfully without UI or network errors.
+
+3.Navigate to the "header" → "Booking" or scroll page until section "Check Availability & Book Your Stay".
+
+4.Choose same period as in existing reservation in "drop-down calendar" or fiel-up manualy "Check In" and "Check Out" → click "Check Availability".
+
+5.Click on the button "Book now" on the "room" that is shown as available in the "Our Rooms" section.
+
+6.In the calendar, select a Invalide "Start Date" (date before current date) → select a valid "End Date" (drag-to-select) → Press "Reserve Now".
+
+Expected Result:
+
+-Previously booked dates are marked as Unavailable (e.g. disabled, greyed out, or blocked).
+
+-Booked dates cannot be selected.
+
+-Booking with overlapping dates is not allowed.
+
+-A clear error or informational message is displayed (e.g. “Room unavailable for selected dates”).
