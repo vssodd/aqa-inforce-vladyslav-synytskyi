@@ -1,82 +1,31 @@
-Automation In Testing - Cypress UI Tests
+# Cypress test task: room booking
 
-This repository contains automated UI tests developed with the Cypress framework to verify the room booking functionality on the Restful Booker Platform.
+Automated UI tests of the room booking on the Restful Booker Platform, a public training site. December 2025.
 
-Main Test Cases (test-cases.txt)
+## What is tested
 
-TC-1: Booking: Successful Room Booking with Valid Data.
+| Case | File | Expected result |
+|---|---|---|
+| TC-1 | `cypress/e2e/TC_1.cy.js` | A room is booked with valid data |
+| TC-2 | `cypress/e2e/TC_2.cy.js` | A room cannot be booked with invalid data |
+| TC-3 | `cypress/e2e/TC_3.cy.js` | Dates booked earlier are shown as unavailable |
+| API | `cypress/e2e/API_test.cy.js` | API checks |
 
-TC-2: Booking: Room Cannot Be Booked with Invalid Data.
+The steps are written out in [`test-cases.txt`](test-cases.txt).
 
-TC-3: Availability: Previously Booked Dates Are Shown as Unavailable
+## Run the tests
 
-Prerequisites
-To run these tests, you will need:
+You need Node.js 20 or newer.
 
-Node.js (version 18 or higher)
+```bash
+npm install
+npx cypress open                                  # with a window
+npx cypress run                                   # all tests in the terminal
+npx cypress run --spec "cypress/e2e/TC_3.cy.js"   # one test
+```
 
-npm (usually comes bundled with Node.js)
+## Technical notes
 
-Installation
-If you are setting this up from scratch (not cloning):
-
-Create the project directory:
-
-Bash
-
-mkdir cypress-booking-tests
-cd cypress-booking-tests
-Initialize the project and install Cypress:
-
-Bash
-
-npm init -y
-npm install cypress --save-dev
-Open Cypress to generate the default folder structure:
-
-Bash
-
-npx cypress open
-Add Test Files: Copy your test files (e.g., TC_3.cy.js) into the cypress/e2e/ directory.
-
-Running Tests
-1. Interactive Mode (Headed)
-Best for debugging and visually observing Cypress actions in real-time.
-
-Bash
-
-npx cypress open
-In the Cypress window, select E2E Testing, choose your preferred browser (Chrome/Electron), and click on the specific test file.
-
-2. Headless Mode
-Used for quick execution of all tests in the background (terminal only).
-
-Bash
-
-npx cypress run
-3. Run a Specific Test File
-Bash
-
-npx cypress run --spec "cypress/e2e/TC_3.cy.js"
-
-Technical Highlights
-Uncaught Exceptions: The tests are configured to ignore standard React system errors. However, in TC-3, the specific error Application error: a client-side exception has occurred... is caught and used as a "Success Validator" to prove the date is truly unavailable.
-
-Viewport Configuration: Tests run at a resolution of 1280x1000 to prevent UI elements (like sticky headers) from overlapping clickable areas.
-
-Force Actions: Due to complex layout features (floating menus and navigation overlays), { force: true } is used for certain clicks and calendar interactions to ensure stability.
-
-\\aqa-inforce-vladyslav-synytskyi
-	- cypress
-		\cypress\e2e
-		- API_test.cy.js
-		- TC_1.cy.js
-		- TC_2.cy.js
-		- TC_3.cy.js
-	- node_modules
-	- cypress.config.js
-	- package.json
-	- package-lock.json
-	- Readme.me
-	- test-cases.txt
-
+- The tests ignore the usual React errors of the site. In TC-3 the error "a client-side exception has occurred" is caught and used as proof that the date is taken.
+- The window size is 1280 x 1000, so the sticky header does not cover the buttons.
+- Some clicks use `{ force: true }` because of floating menus.
